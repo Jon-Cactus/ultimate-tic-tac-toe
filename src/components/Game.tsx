@@ -30,7 +30,7 @@ export default function Game(props: GameProps) {
 
    let resetBtn;
    if (roomId) {
-    // Prepare text when the other player requests a undo
+    // Prepare text when the other player requests undo
     const requestTxt = (resetRequested && !iSentRequest) ? 'Opponent has requested an undo!' : '';
     const isFirstMove = history.length > 1;
 
