@@ -10,7 +10,7 @@ import type { GameState, MakeMove } from '../../shared/interfaces.js';
 
 
 // Environment setup
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173'; // Vite's default port
 // Initialize app
 const app = express();
