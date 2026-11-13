@@ -1,3 +1,5 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
 import 'dotenv/config';
 import express from 'express';
 import http from 'http';
@@ -9,11 +11,18 @@ import { applyMove } from '../../shared/gameLogic/applyMove.js';
 import type { GameState, MakeMove } from '../../shared/interfaces.js';
 
 
+
 // Environment setup
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173'; // Vite's default port
 // Initialize app
 const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// React production build is located at the project root in /dist
+const clientPath = path.resolve(__dirname, '../../../../dist');
+app.use(express.static(clientPath));
 app.use(cors({ origin: CLIENT_ORIGIN }));
 // Initialize server
 const server = http.createServer(app);
@@ -96,6 +105,10 @@ io.on('connection', (socket) => {
     });
 });
 
-server.listen(PORT, () => {
+// Serve React application for frontend routes
+app.get('/{*splat}', (_req, res) => {
+    res.sendFile(path.join(clientPath, 'index.html'));
+});
+server.listen(PORT, '0.0.0.0', () => {
     console.log(`Server listening on port ${PORT}`);
 });

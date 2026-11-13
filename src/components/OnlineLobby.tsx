@@ -3,7 +3,9 @@ import io, { Socket } from 'socket.io-client';
 import OnlineGame from './OnlineGame';
 import { PlayerContext } from '../context/Context';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
+const BACKEND_URL = import.meta.env.DEV
+    ? 'http://localhost:3000'
+    : window.location.origin;
 
 export default function OnlineLobby() {
     // Connect once on initial mount and preserve across re-renders
