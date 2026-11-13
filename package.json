@@ -12,7 +12,7 @@
     "build": "tsc -b && vite build",
     "build:server": "npm run build --prefix server",
     "start": "npm start --prefix server",
-    "heroku-postbuild": "npm install --prefix server && npm run build:server && npm run build",
+    "heroku-postbuild": "npm ci --prefix server --include=dev && npm run build:server && npm run build",
     "lint": "eslint .",
     "preview": "vite preview"
 },
