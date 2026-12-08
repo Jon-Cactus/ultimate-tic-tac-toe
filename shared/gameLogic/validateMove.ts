@@ -1,6 +1,8 @@
 import type { GameState } from '../interfaces.js';
 import { calculateWinner } from './helpers.js';
 
+const isBoardIndex = (idx: number) => Number.isInteger(idx) && idx >= 0 && idx <= 8;
+
 // Validate moves
 export function validateMove(
     state: GameState,
@@ -8,6 +10,9 @@ export function validateMove(
     squareIdx: number,
     player: string | null
   ): boolean {
+    // Reject indices outside the 9x9 grid (the server receives these straight from clients)
+    if (!isBoardIndex(subBoardIdx) || !isBoardIndex(squareIdx)) return false;
+
     const { history, currentMove, activeSubBoard, startingPlayer } = state;
     const currentBoard = history[currentMove].board; // Retrieve current snapshot
     if (!currentBoard) {

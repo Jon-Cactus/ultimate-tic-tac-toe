@@ -8,7 +8,8 @@ const emptyBoard: Board = Array(9).fill(null).map(() => Array(9).fill(null))
 
 export function useGameLogic() {
 
-    const [gameState, setGameState] = useState<GameState>(initGame()); 
+    // Passing the function (not its result) means React only calls initGame on the first render
+    const [gameState, setGameState] = useState<GameState>(initGame);
     const syncState = (next: GameState) => setGameState(next);
     
     // Restart or begin game
@@ -25,7 +26,7 @@ export function useGameLogic() {
       setGameState(nextBoard);
     }
       
-    const currentBoard = gameState.history[gameState.currentMove].board || emptyBoard;
+    const currentBoard = gameState.history[gameState.currentMove]?.board ?? emptyBoard;
 
     const { gameWinner, subBoardWinners } = useMemo(() => {
       return calculateWinner(currentBoard);

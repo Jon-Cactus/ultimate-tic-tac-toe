@@ -1,0 +1,15 @@
+{
+  // Type-checks the test suite (Vitest itself only strips types). Run with `npm run typecheck:tests`.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["./**/*", "../shared", "../src/hooks", "../server/src"]
+}
