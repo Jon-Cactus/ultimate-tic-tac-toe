@@ -1,18 +1,21 @@
 {
-  "name": "ultiamte-tic-tac-toe-client",
+  "name": "ultimate-tic-tac-toe-client",
   "private": true,
   "version": "0.0.0",
   "engines": {
-    "node": ">=20",
+    "node": "24.x",
     "npm": ">=10"
   },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:server": "npm run build --prefix server",
+    "start": "npm start --prefix server",
+    "heroku-postbuild": "npm ci --prefix server --include=dev && npm run build:server && npm run build",
     "lint": "eslint .",
     "preview": "vite preview"
-  },
+},
   "dependencies": {
     "express": "5.1.0",
     "react": "19.1.0",
