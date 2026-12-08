@@ -105,8 +105,6 @@ export function createGameServer(clientOrigin: string) {
             }
         });
 
-        // TODO: add an option to "play again?" when a player wins?
-
         socket.on('disconnect', () => {
             console.log('[server] client disconnected', socket.id);
         });
