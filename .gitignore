@@ -1,6 +1,6 @@
 server/.env
 src/.env
-
+CLAUDE.md
 # Logs
 logs
 *.log
