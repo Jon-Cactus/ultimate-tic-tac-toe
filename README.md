@@ -2,7 +2,9 @@
 
 A real-time multiplayer strategy game built with React, TypeScript and Socket.IO.
 
-**[Play it live](https://uttt-online-b27804f0df8d.herokuapp.com/)** · **[Watch the video demo](https://www.youtube.com/watch?v=Ep1-CQzg570)**
+**[Play it live](http://uttt.online)** · **[Watch the video demo](https://www.youtube.com/watch?v=Ep1-CQzg570)**
+
+![An online game in two browser windows, with each move appearing on both boards](docs/gameplay.gif)
 
 ## The game
 
