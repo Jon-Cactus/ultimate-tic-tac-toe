@@ -16,6 +16,7 @@ The twist is that **your move decides where your opponent plays next**. If you p
 - **Live updates:** moves reach both players over WebSockets.
 - **Undo by agreement:** in online games, a move is taken back only when both players ask for it.
 - **Move guidance and history:** playable boards are highlighted, and every move is listed.
+- **Fits any screen:** the board resizes so all of it stays in view, from phones to desktops.
 
 ## Tech stack
 

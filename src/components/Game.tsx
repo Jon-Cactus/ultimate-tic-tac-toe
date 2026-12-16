@@ -61,21 +61,23 @@ export default function Game(props: GameProps) {
 
   return (
     <div className="container">
-      <StatusBar
-        gameWinner={gameWinner}
-        xIsNext={xIsNext}
-        isHost={isHost}
-        guestJoined={guestJoined}
-        roomId={roomId}
-      />
       <div className="game">
-        <div className="board-container">
-          <Board 
-            boards={currentBoard}
-            activeSubBoard={activeSubBoard}
-            onSquareClick={onSquareClick}
-            subBoardWinners={subBoardWinners}
+        <div className="play-area">
+          <StatusBar
+            gameWinner={gameWinner}
+            xIsNext={xIsNext}
+            isHost={isHost}
+            guestJoined={guestJoined}
+            roomId={roomId}
           />
+          <div className="board-area">
+            <Board 
+              boards={currentBoard}
+              activeSubBoard={activeSubBoard}
+              onSquareClick={onSquareClick}
+              subBoardWinners={subBoardWinners}
+            />
+          </div>
           {resetBtn}
         </div>
         <HistoryList 
